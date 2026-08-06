@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Validation vs TCOM — Aerostat Sizing</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>&#x1F4CF; Model Validation</h1>
+            <p>The same engine that powers the calculator, run against published specifications
+                of real aerostat systems. Computed live in your browser on every page load.</p>
+        </div>
+
+        <div class="nav">
+            <a href="index.html">Calculator</a>
+            <a href="validation.html" class="active">Model Validation vs TCOM</a>
+        </div>
+
+        <div class="card">
+            <h2>TCOM Family — hull length check</h2>
+            <p class="footnote" style="margin:0 0 14px;">
+                TCOM publishes payload, altitude, endurance and power for each model, but not hull
+                volume. Their model names encode hull <b>length in metres</b> (17M = 17 m hull).
+                Here the engine sizes an aerostat from each model's published mission (ISA,
+                sea-level site) and compares the predicted hull length with the name.
+            </p>
+            <table class="data" id="tcomTable"></table>
+        </div>
+
+        <div class="card">
+            <h2>Known-volume systems — payload check</h2>
+            <p class="footnote" style="margin:0 0 14px;">
+                For systems whose hull volume <i>is</i> published, the engine predicts payload
+                capacity at that volume/altitude and compares with the published payload.
+            </p>
+            <table class="data" id="anchorTable"></table>
+        </div>
+
+        <div class="card">
+            <h2>Data sources</h2>
+            <ul id="sourceList" style="margin-left:20px; font-size:0.875rem; line-height:1.9;"></ul>
+            <p class="footnote">
+                Notes: TCOM datasheet payloads are conservative operational ratings and include
+                classified margins; hull volumes for current TCOM models are not public, so
+                length is the strongest public ground-truth. The 55M is optimised for 70/90 kt
+                winds (heavier envelope than the family trend), which this model does not fully
+                capture — its prediction runs ~15% short and is flagged.
+            </p>
+        </div>
+    </div>
+
+    <script src="sizing.js"></script>
+    <script src="data/reference.js"></script>
+    <script src="validation.js"></script>
+</body>
+
+</html>
